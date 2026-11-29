@@ -126,7 +126,7 @@ intents = discord.Intents.default()
 bot = Bot(command_prefix="!", intents=intents)
 
 @bot.tree.command(name="generate", description="Generate gateway tokens")
-@app_commands.describe(which="Provider", amount="Number of tokens (1-5)")
+@app_commands.describe(which="Provider", amount="Number of tokens (1-100)")
 @app_commands.choices(which=[
     app_commands.Choice(name="groq", value="groq")
 ])
