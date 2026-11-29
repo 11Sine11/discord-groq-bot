@@ -133,7 +133,7 @@ bot = Bot(command_prefix="!", intents=intents)
 async def generate(
     interaction: discord.Interaction,
     which: app_commands.Choice[str],
-    amount: app_commands.Range[int, 1, 5]
+    amount: app_commands.Range[int, 1, 100]
 ):
     if interaction.user.id != OWNER_ID:
         await interaction.response.send_message("Owner only.", ephemeral=True)
