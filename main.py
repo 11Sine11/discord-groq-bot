@@ -153,10 +153,29 @@ async def generate(
     finally:
         conn.close()
 
+        messages = []
+    current = "Your gateway tokens (keep them private):\n"
+
+    for token in tokens:
+        line = f"`{token}`\n"
+        if len(current) + len(line) > 1800:
+            messages.append(current)
+            current = ""
+        current += line
+
+    if current:
+        messages.append(current)
+
     await interaction.response.send_message(
-        "Keep these secret. They are shown only once:\n" +
-        "\n".join(f"`{t}`" for t in tokens),
+        messages[0],
         ephemeral=True
+    )
+
+    for message in messages[1:]:
+        await interaction.followup.send(
+            message,
+            ephemeral=True
+        )
     )
 
 @bot.tree.command(name="revoke_all", description="Revoke all gateway tokens")
