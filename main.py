@@ -125,6 +125,7 @@ class Bot(commands.Bot):
 intents = discord.Intents.default()
 bot = Bot(command_prefix="!", intents=intents)
 
+
 @bot.tree.command(name="generate", description="Generate gateway tokens")
 @app_commands.describe(which="Provider", amount="Number of tokens (1-100)")
 @app_commands.choices(which=[
@@ -138,6 +139,8 @@ async def generate(
     if interaction.user.id != OWNER_ID:
         await interaction.response.send_message("Owner only.", ephemeral=True)
         return
+
+    await interaction.response.defer(ephemeral=True)
 
     tokens = []
     conn = db()
@@ -153,7 +156,7 @@ async def generate(
     finally:
         conn.close()
 
-        messages = []
+    messages = []
     current = "Your gateway tokens (keep them private):\n"
 
     for token in tokens:
@@ -166,17 +169,11 @@ async def generate(
     if current:
         messages.append(current)
 
-    await interaction.response.send_message(
-        messages[0],
-        ephemeral=True
-    )
-
-    for message in messages[1:]:
+    for message in messages:
         await interaction.followup.send(
             message,
             ephemeral=True
         )
-    )
 
 @bot.tree.command(name="revoke_all", description="Revoke all gateway tokens")
 async def revoke_all(interaction: discord.Interaction):
